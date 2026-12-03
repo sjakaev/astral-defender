@@ -38,7 +38,7 @@ jobs:
         working-directory: packages/client/dist/client
         run: |
           cp index.html 404.html
-          for route in game gameOver main_menu guide error500; do
+          for route in game gameOver main_menu guide settings error500; do
             mkdir -p "$route" && cp index.html "$route/index.html"
           done
 

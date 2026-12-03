@@ -33,6 +33,13 @@ function MainMenu() {
         <Button href="/game" variant="contained" size="large">
           Start Game
         </Button>
+        <Button
+          href="/settings"
+          variant="contained"
+          color="secondary"
+          size="large">
+          Settings
+        </Button>
       </div>
       <Clue />
     </div>

@@ -1,6 +1,10 @@
 import Player from './Player'
 import { isPointInsideCircle } from '../utils'
 import mockGame from './'
+import {
+  DEFAULT_SETTINGS,
+  DIFFICULTY_PARAMS,
+} from '../../../helpers/settings'
 
 jest.mock('../utils', () => ({
   isPointInsideCircle: jest.fn(),
@@ -14,6 +18,8 @@ describe('Player', () => {
   beforeEach(() => {
     mockGame = {
       audioContext: new AudioContext(),
+      settings: DEFAULT_SETTINGS,
+      difficulty: DIFFICULTY_PARAMS.medium,
       CanvasWidth: 800,
       CanvasHeight: 600,
       Player: {

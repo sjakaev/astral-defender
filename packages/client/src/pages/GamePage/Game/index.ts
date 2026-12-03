@@ -11,6 +11,7 @@ import Exps from './Exp'
 import Bullets from './Bullets'
 import Background from './Background'
 import { IJoystickUpdateEvent } from '../../../components/JoystickComponent/interfaces'
+import { DIFFICULTY_PARAMS, loadSettings } from '../../../helpers/settings'
 
 class Game implements IGame {
   Camera: Camera
@@ -20,6 +21,10 @@ class Game implements IGame {
   Exp: Exps
   Bullets: Bullets
   audioContext: AudioContext
+  settings = loadSettings()
+  difficulty = DIFFICULTY_PARAMS[this.settings.difficulty]
+  // Game ticks per rendered frame
+  speed = this.settings.doubleSpeed ? 2 : 1
   canvas?: CanvasController
   CanvasWidth = window.innerWidth
   CanvasHeight = window.innerHeight
@@ -30,7 +35,7 @@ class Game implements IGame {
   background: Background
 
   pause = false
-  spawnRate = 100
+  spawnRate = this.difficulty.spawnRate
   minEnemyLevel = 1
   maxEnemyLevel = 1
   bossChance = 1000
@@ -162,7 +167,7 @@ class Game implements IGame {
   private updateTimer() {
     if (!this.pause && this.lastTimerUpdate) {
       const now = performance.now()
-      if (now - this.lastTimerUpdate >= 1000) {
+      if (now - this.lastTimerUpdate >= 1000 / this.speed) {
         this.lastTimerUpdate = now
         this.timer++
 
@@ -180,6 +185,20 @@ class Game implements IGame {
   }
 
   render(ctx: CanvasRenderingContext2D) {
+    for (let tick = 0; tick < this.speed; tick++) {
+      if (tick > 0) {
+        ctx.clearRect(0, 0, this.CanvasWidth, this.CanvasHeight)
+      }
+      this.tick(ctx)
+
+      // A level up or the end of the game stops the remaining ticks of the frame
+      if (this.pause || this.Player.hp === 0) {
+        break
+      }
+    }
+  }
+
+  private tick(ctx: CanvasRenderingContext2D) {
     this.Camera.cameraMovement()
     this.background.draw(
       ctx,
@@ -265,6 +284,7 @@ class Game implements IGame {
   private finishGame() {
     this.navigate('/gameOver', {
       state: {
+        nickname: this.settings.nickname,
         time: this.timer,
         level: this.Player.level,
         diedEnemies: this.Enemies.diedEnemies,

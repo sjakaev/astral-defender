@@ -1,0 +1,144 @@
+.title {
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    #595b9e 50%,
+    #ffffff 67.91%,
+    #4396b5 89.37%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.label {
+  color: var(--primary-color-light);
+}
+
+.input {
+  width: 100%;
+  padding: 1rem;
+  font: inherit;
+  color: #fff;
+  background-color: #1b2a2d;
+  border: 2px solid var(--primary-color-light);
+  border-radius: 3px;
+  outline: none;
+
+  &::placeholder {
+    color: #ffffff66;
+  }
+
+  &:focus-visible {
+    border-color: #fff;
+  }
+}
+
+.suit {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.preview {
+  flex-shrink: 0;
+  width: 6.4rem;
+  height: 6.4rem;
+  image-rendering: pixelated;
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.color {
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+
+  &.selected {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px #1b2a2d, 0 0 0 4px #fff;
+  }
+}
+
+.options {
+  display: flex;
+  gap: 1rem;
+}
+
+.option {
+  flex: 1;
+  padding: 1rem 0.4rem;
+  font: inherit;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: #1b2a2d;
+  border: 2px solid var(--primary-color-light);
+  border-radius: 3px;
+  cursor: pointer;
+
+  &.selected {
+    color: #2f464a;
+    background-color: var(--primary-color-light);
+  }
+}
+
+.color,
+.option {
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+}
+
+.checkmark {
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-color: #1b2a2d;
+  border: 2px solid var(--primary-color-light);
+  border-radius: 3px;
+
+  input:checked + & {
+    background-color: var(--primary-color-light);
+    box-shadow: inset 0 0 0 4px #1b2a2d;
+  }
+
+  input:focus-visible + & {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}

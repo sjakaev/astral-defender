@@ -9,7 +9,12 @@ import convertSeconds from '../../helpers/convertSeconds'
 const GameOver = () => {
   const location = useLocation()
   // No router state on a direct load or refresh
-  const { time = 0, level = 0, diedEnemies = 0 } = location.state ?? {}
+  const {
+    nickname = '',
+    time = 0,
+    level = 0,
+    diedEnemies = 0,
+  } = location.state ?? {}
 
   return (
     <LayoutWithBgImage>
@@ -26,6 +31,11 @@ const GameOver = () => {
           Defender
         </Typography>
       </Grid>
+      {nickname && (
+        <Typography variant="h4" component="p" sx={{ width: '100%' }}>
+          {nickname}
+        </Typography>
+      )}
       <List sx={{ width: '100%' }}>
         <ListItem className={styles.listItem}>
           <img src={withBase('/images/time.png')} alt="time" />

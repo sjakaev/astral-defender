@@ -118,7 +118,7 @@ class Enemies {
             height: 70 + (isBoss ? 100 : 0),
             x: x + rand(0, this.game.CanvasWidth) * (side == 'x' ? 1 : 0),
             y: y + rand(0, this.game.CanvasHeight) * (side == 'y' ? 1 : 0),
-            speed: 1 + (level - 1) * 0.2,
+            speed: (1 + (level - 1) * 0.2) * this.game.difficulty.enemySpeed,
             frame: 0,
             frameLine: 0,
             frameSize: 16,

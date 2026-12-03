@@ -6,6 +6,7 @@ import ErrorPage500 from './pages/Error500'
 import GameOver from './pages/GameOver'
 import GamePage from './pages/GamePage'
 import Guide from './pages/Guide'
+import Settings from './pages/Settings'
 import { AppDispatch, RootState } from './store'
 
 export type PageInitArgs = {
@@ -54,6 +55,10 @@ const routes = [
   {
     path: '/guide',
     element: <Guide />,
+  },
+  {
+    path: '/settings',
+    element: <Settings />,
   },
 ].map((item: Route) => ({
   ...item,

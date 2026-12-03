@@ -2,6 +2,7 @@ import withBase from '../../../helpers/withBase'
 import Game from '.'
 import { isPointInsideCircle } from '../utils'
 import { SoundPlayer } from './SoundPlayer'
+import recolorSuit from '../../../helpers/recolorSuit'
 
 class Player {
   game: Game
@@ -26,10 +27,12 @@ class Player {
   nextExp = 2
   expRadius = 100
   flameThrow = 0
-  hp = 3
+  hp: number
   deadless = 100
 
   sprite: HTMLImageElement
+  // The sprite repainted to the suit color from the settings
+  suitSprite: CanvasImageSource
   spriteIsLoaded = false
 
   constructor(game: Game) {
@@ -40,7 +43,11 @@ class Player {
     this.sprite = new Image()
     this.sprite.src = withBase('/images/game/player.png')
 
+    this.hp = this.game.difficulty.hp
+    this.suitSprite = this.sprite
+
     this.sprite.onload = () => {
+      this.suitSprite = recolorSuit(this.sprite, this.game.settings.suitColor)
       this.spriteIsLoaded = true
     }
   }
@@ -54,7 +61,7 @@ class Player {
       }
 
       ctx.drawImage(
-        this.sprite,
+        this.suitSprite,
         this.frame,
         this.frameLine,
         this.frameSize,
@@ -66,6 +73,8 @@ class Player {
       )
 
       ctx.globalAlpha = 1
+
+      this.renderNickname(ctx)
 
       ctx.save()
       ctx.fillStyle = 'white'
@@ -152,6 +161,25 @@ class Player {
         this.game.pause = true
       }
     }
+  }
+
+  private renderNickname(ctx: CanvasRenderingContext2D) {
+    const { nickname } = this.game.settings
+    if (!nickname) {
+      return
+    }
+
+    ctx.save()
+    ctx.font = '12px "Press Start 2P"'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'bottom'
+    ctx.fillStyle = '#242424'
+    ctx.fillText(
+      nickname,
+      Math.floor(this.x + this.game.Camera.x + this.width / 2),
+      Math.floor(this.y + this.game.Camera.y)
+    )
+    ctx.restore()
   }
 
   upgrade(id: number) {

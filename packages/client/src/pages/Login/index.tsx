@@ -32,9 +32,22 @@ function Login() {
               Defender
             </Typography>
           </div>
-          <Button href="/game" variant="contained" color="primary" size="large">
-            Start
-          </Button>
+          <div className={style.buttons}>
+            <Button
+              href="/game"
+              variant="contained"
+              color="primary"
+              size="large">
+              Start
+            </Button>
+            <Button
+              href="/settings"
+              variant="contained"
+              color="secondary"
+              size="large">
+              Settings
+            </Button>
+          </div>
         </div>
       </div>
       <Clue />
