@@ -35,6 +35,8 @@ class Game implements IGame {
   background: Background
 
   pause = false
+  // Paused by the player, unlike `pause` which is set while upgrade cards are shown
+  userPaused = false
   finished = false
   spawnRate = 100
   minEnemyLevel = 1
@@ -47,7 +49,8 @@ class Game implements IGame {
 
   constructor(
     public setShowCards: React.Dispatch<React.SetStateAction<boolean>>,
-    public navigate: NavigateFunction
+    public navigate: NavigateFunction,
+    public setPaused: React.Dispatch<React.SetStateAction<boolean>>
   ) {
     this.audioContext = new AudioContext()
     this.background = new Background(withBase('/images/game-background.png'))
@@ -111,6 +114,11 @@ class Game implements IGame {
     const pressedKeys: Record<string, boolean> = {}
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.code === 'Escape' && !event.repeat) {
+        this.togglePause()
+        return
+      }
+
       pressedKeys[event.code] = true
       updatePlayerVelocity()
     }
@@ -142,6 +150,23 @@ class Game implements IGame {
       document.removeEventListener('keydown', handleKeyDown)
       document.removeEventListener('keyup', handleKeyUp)
     }
+  }
+
+  togglePause = () => {
+    // Upgrade cards already hold the game and must be answered first
+    if (this.pause || this.finished) {
+      return
+    }
+
+    this.userPaused = !this.userPaused
+    if (this.userPaused) {
+      this.canvas?.pause()
+    } else {
+      // The time spent on pause must not count as a played second
+      this.lastTimerUpdate = performance.now()
+      this.canvas?.resume()
+    }
+    this.setPaused(this.userPaused)
   }
 
   handleJoystickMove = (event: IJoystickUpdateEvent) => {

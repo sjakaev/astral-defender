@@ -22,13 +22,14 @@ const breakpointStyles = {
 
 function GamePage() {
   const [showCards, setShowCards] = useState(false)
+  const [paused, setPaused] = useState(false)
   const navigate = useNavigate()
   const [game, setGame] = useState<Game | null>(null)
   const { isFullScreen, toggleFullScreen } = useFullScreen()
 
   useEffect(() => {
     if (game === null && typeof window !== 'undefined') {
-      setGame(new Game(setShowCards, navigate))
+      setGame(new Game(setShowCards, navigate, setPaused))
     }
   }, [game, navigate])
 
@@ -56,6 +57,18 @@ function GamePage() {
         <meta name="description" content="Game Astral Defender" />
       </Helmet>
       {showCards && <Cards upgradePick={handleUpgrade} />}
+      {paused && (
+        <div className={styles.pause}>
+          <p className={styles.pause_title}>Pause</p>
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={game?.togglePause}>
+            Resume
+          </Button>
+          <p className={styles.pause_hint}>or press Esc</p>
+        </div>
+      )}
       {game && <Canvas game={game} />}
       <JoystickComponent
         onMove={handleJoystickMove}
