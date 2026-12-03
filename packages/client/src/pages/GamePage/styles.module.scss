@@ -2,19 +2,35 @@
   position: relative;
   width: 100vw;
   height: 100vh;
+  // The visible height on phones, without the browser toolbars
+  height: 100dvh;
   overflow: hidden;
+  // No page scroll, zoom, text selection or long-press menu while playing
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .button_container {
   position: absolute !important;
   bottom: 20px;
-  right: 0;
-  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 
   @include md {
     bottom: 40px;
     right: 76px;
-    left: auto;
+  }
+
+  // The joystick takes the bottom left corner on touch screens
+  @media (max-width: 767px), (pointer: coarse) {
+    bottom: 20px;
+    right: 16px;
+    flex-direction: column;
+    align-items: flex-end;
   }
 }
 
@@ -42,10 +58,14 @@
   text-transform: uppercase;
 
   &_title {
-    font-size: 5rem;
+    font-size: clamp(2.5rem, 12vw, 5rem);
   }
 
   &_hint {
     color: var(--primary-color-light);
+
+    @media (hover: none) {
+      display: none;
+    }
   }
 }

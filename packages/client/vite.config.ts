@@ -30,6 +30,28 @@ export default defineConfig({
     VitePWA({
       strategies: 'injectManifest',
       includeAssets: ['images/**/*.png', 'svg/*.svg'],
+      // Added to a phone home screen, the game opens without browser toolbars
+      manifest: {
+        name: 'Astral Defender',
+        short_name: 'Astral Defender',
+        description: 'A 2D survival shooter in space',
+        display: 'fullscreen',
+        orientation: 'any',
+        background_color: '#120626',
+        theme_color: '#120626',
+        icons: [
+          {
+            src: 'images/icons/icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+          {
+            src: 'images/icons/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+          },
+        ],
+      },
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,ttf,eot,woff2,woff}'],
       },

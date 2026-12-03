@@ -68,7 +68,7 @@ function Cards({ upgradePick }: CardsProps) {
           key={'card' + el.id}>
           <div
             className={styles.card_image}
-            style={{ backgroundPositionX: el.id * -18 + 'vh' }}
+            style={{ '--card-id': el.id } as React.CSSProperties}
           />
           <p>{el.text}</p>
         </div>

@@ -44,6 +44,17 @@ class CanvasController {
     this.animationFrameId = requestAnimationFrame(animate)
   }
 
+  resize(width: number, height: number) {
+    this.canvas.width = width
+    this.canvas.height = height
+
+    // Resizing resets the context state, smoothing would blur the pixel art
+    const ctx = this.canvas.getContext('2d')
+    if (ctx) {
+      ctx.imageSmoothingEnabled = false
+    }
+  }
+
   private clearCanvas(ctx: CanvasRenderingContext2D) {
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
   }

@@ -10,7 +10,7 @@ const JoystickComponent: React.FC<JoystickComponentProps> = ({
   return (
     <div className={styles.joystick}>
       <Joystick
-        size={100}
+        size={120}
         baseColor="rgba(0,0,0,0.5)"
         stickColor="rgba(255,255,255,0.8)"
         move={onMove}

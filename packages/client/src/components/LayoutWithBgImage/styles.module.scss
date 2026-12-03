@@ -10,6 +10,7 @@
 .contentBlock {
   background-color: #2f464ab2;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,5 +28,10 @@
     width: 470px;
     max-width: 100%;
     gap: 3.8rem;
+
+    @include xs {
+      padding: 2.4rem 1.6rem;
+      gap: 2.4rem;
+    }
   }
 }

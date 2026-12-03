@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useRef } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import Cards from './Game/Cards'
 import styles from './styles.module.scss'
@@ -9,16 +9,10 @@ import { Button } from '@mui/material'
 import IconButton from '@mui/material/IconButton'
 import FullscreenIcon from '@mui/icons-material/Fullscreen'
 import FullscreenExitIcon from '@mui/icons-material/FullscreenExit'
+import PauseIcon from '@mui/icons-material/Pause'
 import { useFullScreen } from '../../hooks/useFullScreen'
 import JoystickComponent from '../../components/JoystickComponent/JoystickComponent'
 import { IJoystickUpdateEvent } from '../../components/JoystickComponent/interfaces'
-
-const breakpointStyles = {
-  display: {
-    md: 'inline-block',
-    xs: 'none',
-  },
-}
 
 function GamePage() {
   const [showCards, setShowCards] = useState(false)
@@ -26,6 +20,17 @@ function GamePage() {
   const navigate = useNavigate()
   const [game, setGame] = useState<Game | null>(null)
   const { isFullScreen, toggleFullScreen } = useFullScreen()
+  // iPhone Safari has no fullscreen API for pages
+  const [canFullScreen, setCanFullScreen] = useState(false)
+
+  useEffect(() => {
+    setCanFullScreen(
+      Boolean(
+        document.fullscreenEnabled ||
+          document.documentElement.webkitRequestFullscreen
+      )
+    )
+  }, [])
 
   useEffect(() => {
     if (game === null && typeof window !== 'undefined') {
@@ -76,20 +81,26 @@ function GamePage() {
       />
       <div className={styles.button_container}>
         <IconButton
-          onClick={toggleFullScreen}
+          aria-label="Pause"
+          onClick={game?.togglePause}
           disableRipple={true}
-          sx={{ padding: '0.3rem', marginRight: '1rem' }}>
-          {isFullScreen ? (
-            <FullscreenExitIcon sx={{ fontSize: '4rem' }} />
-          ) : (
-            <FullscreenIcon sx={{ fontSize: '4rem' }} />
-          )}
+          sx={{ padding: '0.3rem' }}>
+          <PauseIcon sx={{ fontSize: '4rem' }} />
         </IconButton>
-        <Button
-          sx={breakpointStyles}
-          href="/"
-          variant="contained"
-          color="primary">
+        {canFullScreen && (
+          <IconButton
+            aria-label="Fullscreen"
+            onClick={toggleFullScreen}
+            disableRipple={true}
+            sx={{ padding: '0.3rem' }}>
+            {isFullScreen ? (
+              <FullscreenExitIcon sx={{ fontSize: '4rem' }} />
+            ) : (
+              <FullscreenIcon sx={{ fontSize: '4rem' }} />
+            )}
+          </IconButton>
+        )}
+        <Button href="/" variant="contained" color="primary">
           Exit
         </Button>
       </div>

@@ -9,6 +9,11 @@
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+
+  // Fits a phone screen
+  h1:first-child {
+    font-size: clamp(2.5rem, 13vw, 5.3rem);
+  }
 }
 
 .listItem {
@@ -77,6 +82,20 @@
     max-width: 12rem;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  // All five columns fit a phone screen
+  @include xs {
+    font-size: 0.7rem;
+
+    th,
+    td {
+      padding: 0.6rem 0.25rem;
+    }
+
+    .name {
+      max-width: 6.5rem;
+    }
   }
 
   .current {

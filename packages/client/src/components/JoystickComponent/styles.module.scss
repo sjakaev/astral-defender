@@ -1,11 +1,12 @@
 .joystick {
-  display: block;
+  display: none;
   position: absolute;
   bottom: 35px;
-  right: 35px;
+  left: 35px;
   z-index: 1000;
 
-  @include md {
-    display: none;
+  // Touch screens, including phones held in landscape
+  @media (max-width: 767px), (pointer: coarse) {
+    display: block;
   }
 }

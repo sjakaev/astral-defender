@@ -14,6 +14,9 @@ import { IJoystickUpdateEvent } from '../../../components/JoystickComponent/inte
 import { loadSettings } from '../../../helpers/settings'
 import { DEFAULT_NICKNAME, addScoreRecord } from '../../../helpers/leaderboard'
 
+// Shorter screen side, in game pixels: smaller screens get a zoomed-out view
+const MIN_VIEW_SIZE = 640
+
 class Game implements IGame {
   Camera: Camera
   TextParticles: TextParticles
@@ -27,8 +30,10 @@ class Game implements IGame {
   speed = this.settings.doubleSpeed ? 2 : 1
   music?: HTMLAudioElement
   canvas?: CanvasController
-  CanvasWidth = window.innerWidth
-  CanvasHeight = window.innerHeight
+  CanvasWidth = 0
+  CanvasHeight = 0
+  // Screen pixels per game pixel
+  viewScale = 1
   GameTick = 0
   timer = 0
   lastTimerUpdate?: number
@@ -54,6 +59,7 @@ class Game implements IGame {
     public setPaused: React.Dispatch<React.SetStateAction<boolean>>
   ) {
     this.audioContext = new AudioContext()
+    this.updateViewSize()
     this.background = new Background(withBase('/images/game-background.png'))
     this.Camera = new Camera(this)
     this.TextParticles = new TextParticles(this)
@@ -67,6 +73,17 @@ class Game implements IGame {
       this.music.loop = true
       this.music.volume = 0.5
     }
+  }
+
+  private updateViewSize = () => {
+    const { innerWidth, innerHeight } = window
+    this.viewScale = Math.min(
+      1,
+      Math.min(innerWidth, innerHeight) / MIN_VIEW_SIZE
+    )
+    this.CanvasWidth = Math.round(innerWidth / this.viewScale)
+    this.CanvasHeight = Math.round(innerHeight / this.viewScale)
+    this.canvas?.resize(this.CanvasWidth, this.CanvasHeight)
   }
 
   private playMusic() {
@@ -117,8 +134,7 @@ class Game implements IGame {
 
   private initAnimate() {
     if (this.canvas) {
-      this.canvas.canvas.width = this.CanvasWidth
-      this.canvas.canvas.height = this.CanvasHeight
+      this.canvas.resize(this.CanvasWidth, this.CanvasHeight)
       this.canvas.initAnimate()
     }
   }
@@ -156,12 +172,37 @@ class Game implements IGame {
         (pressedKeys['KeyW'] || pressedKeys['ArrowUp'] ? this.Player.speed : 0)
     }
 
+    // Mobile browsers start sound only after the player touches the page
+    const handlePointerDown = () => {
+      this.audioContext.resume().catch(() => undefined)
+      if (!this.userPaused && this.music?.paused) {
+        this.playMusic()
+      }
+    }
+
+    // A call or an app switch on the phone must not cost the run
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        return
+      }
+      if (!this.userPaused) {
+        this.togglePause()
+      }
+      this.music?.pause()
+    }
+
     document.addEventListener('keydown', handleKeyDown)
     document.addEventListener('keyup', handleKeyUp)
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    window.addEventListener('resize', this.updateViewSize)
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
       document.removeEventListener('keyup', handleKeyUp)
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      window.removeEventListener('resize', this.updateViewSize)
     }
   }
 
@@ -286,7 +327,8 @@ class Game implements IGame {
     ctx.fillStyle = '#242424'
 
     // Calculate the font size as 2% of the height of the canvass
-    const fontSize = Math.max(14, this.CanvasHeight * 0.025) // Min size 14px
+    // At least 14 screen pixels, also on zoomed-out phone screens
+    const fontSize = Math.max(14 / this.viewScale, this.CanvasHeight * 0.025)
     ctx.font = `${fontSize}px pixel`
     ctx.textBaseline = 'top'
 
