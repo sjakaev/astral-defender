@@ -1,0 +1,57 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+
+      - name: Build client
+        working-directory: packages/client
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: npx vite build
+
+      # Pages has no SPA rewrite: give every route its own copy of index.html
+      - name: Add SPA fallbacks
+        working-directory: packages/client/dist/client
+        run: |
+          cp index.html 404.html
+          for route in game gameOver main_menu guide error500; do
+            mkdir -p "$route" && cp index.html "$route/index.html"
+          done
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: packages/client/dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

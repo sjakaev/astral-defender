@@ -1,6 +1,6 @@
 # Astral Defender
 
-[![Website Status](https://img.shields.io/website-up-down-green-red/https/astral-defender.online.svg)](https://astral-defender.online/game)
+[![Website Status](https://img.shields.io/website-up-down-green-red/https/sjakaev.github.io/astral-defender.svg)](https://sjakaev.github.io/astral-defender/)
 
 Welcome to **Astral Defender**—an engaging 2D browser game that combines fast-paced action with strategic upgrades. Developed as part of a collaborative project in the frontend developer course at Yandex, this game showcases my ability to build complex, interactive web applications from the ground up using modern technologies.
 
@@ -12,7 +12,7 @@ Welcome to **Astral Defender**—an engaging 2D browser game that combines fast-
 
 ## 🚀 Live Demo
 
-Play the game here: <a href="https://astral-defender.online/game" target="_blank">Astral Defender</a>
+Play the game here: <a href="https://sjakaev.github.io/astral-defender/" target="_blank">Astral Defender</a>
 
 *Note: The game is fully responsive and optimized for both desktop and mobile devices.*
 
