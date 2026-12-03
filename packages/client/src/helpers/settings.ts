@@ -5,6 +5,7 @@ export interface Settings {
   suitColor: string
   difficulty: Difficulty
   doubleSpeed: boolean
+  music: boolean
 }
 
 export const NICKNAME_MAX_LENGTH = 12
@@ -34,6 +35,7 @@ export const DEFAULT_SETTINGS: Settings = {
   suitColor: SUIT_COLORS[0],
   difficulty: 'medium',
   doubleSpeed: false,
+  music: false,
 }
 
 const STORAGE_KEY = 'astral-defender-settings'
@@ -52,6 +54,7 @@ export const loadSettings = (): Settings => {
         ? settings.difficulty
         : DEFAULT_SETTINGS.difficulty,
       doubleSpeed: Boolean(settings.doubleSpeed),
+      music: Boolean(settings.music),
     }
   } catch {
     // No storage (SSR, private mode) or corrupted value

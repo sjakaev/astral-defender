@@ -137,6 +137,15 @@ const Settings = () => {
           <span className={styles.checkmark} />
           <span>x2 game speed</span>
         </label>
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={settings.music}
+            onChange={event => update({ music: event.target.checked })}
+          />
+          <span className={styles.checkmark} />
+          <span>Music</span>
+        </label>
       </div>
       <Button variant="contained" color="primary" href="/game">
         Start

@@ -25,6 +25,7 @@ class Game implements IGame {
   settings = loadSettings()
   // Game ticks per rendered frame
   speed = this.settings.doubleSpeed ? 2 : 1
+  music?: HTMLAudioElement
   canvas?: CanvasController
   CanvasWidth = window.innerWidth
   CanvasHeight = window.innerHeight
@@ -60,6 +61,17 @@ class Game implements IGame {
     this.Enemies = new Enemies(this)
     this.Exp = new Exps(this)
     this.Bullets = new Bullets(this)
+
+    if (this.settings.music) {
+      this.music = new Audio(withBase('/audio/monster-hunt.mp3'))
+      this.music.loop = true
+      this.music.volume = 0.5
+    }
+  }
+
+  private playMusic() {
+    // The browser may block playback until the page gets a user gesture
+    this.music?.play().catch(() => undefined)
   }
 
   init() {
@@ -94,6 +106,7 @@ class Game implements IGame {
       }
 
       this.initAnimate()
+      this.playMusic()
 
       this.destroyers.push(this.initListeners())
 
@@ -160,10 +173,12 @@ class Game implements IGame {
 
     this.userPaused = !this.userPaused
     if (this.userPaused) {
+      this.music?.pause()
       this.canvas?.pause()
     } else {
       // The time spent on pause must not count as a played second
       this.lastTimerUpdate = performance.now()
+      this.playMusic()
       this.canvas?.resume()
     }
     this.setPaused(this.userPaused)
@@ -253,6 +268,7 @@ class Game implements IGame {
 
   destroy() {
     this.initId++
+    this.music?.pause()
     this.destroyers.forEach(func => func())
     this.destroyers = []
   }
