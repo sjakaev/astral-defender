@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-site-cache-v2';
+const CACHE_NAME = 'my-site-cache-v3';
 
 const manifest = self.__WB_MANIFEST
 
@@ -13,6 +13,7 @@ manifest?.forEach(
 )
 
 self.addEventListener("install", event => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
@@ -29,6 +30,17 @@ self.addEventListener("install", event => {
 self.addEventListener("fetch", event => {
   if (event.request.url.match( '^.*(/api/v2/).*$' )) {
     return false;
+  }
+
+  // Pages are fetched network-first so a new deploy is not masked by a stale cached HTML
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(() =>
+        caches.match(event.request, { ignoreSearch: true })
+          .then(response => response || caches.match(new URL('index.html', self.location).href))
+      )
+    );
+    return;
   }
 
   event.respondWith(
@@ -68,6 +80,6 @@ self.addEventListener("activate", event => {
           .filter(name => name !== CACHE_NAME)
           .map(name => caches.delete(name))
       )
-    })
+    }).then(() => self.clients.claim())
   );
 });
