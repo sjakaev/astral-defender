@@ -6,7 +6,10 @@ import dotenv from 'dotenv'
 dotenv.config({ path: '../../.env' })
 
 // https://vitejs.dev/config/
+const basePath = process.env.BASE_PATH || '/'
+
 export default defineConfig({
+  base: basePath,
   server: {
     port: Number(process.env.CLIENT_PORT) || 3000,
   },
@@ -20,6 +23,7 @@ export default defineConfig({
     __NODE_ENV__: JSON.stringify(process.env.NODE_ENV),
     __DOMAIN__: JSON.stringify(process.env.DOMAIN),
     __CLIENT_PORT__: JSON.stringify(process.env.CLIENT_PORT),
+    __BASE_PATH__: JSON.stringify(basePath),
   },
   plugins: [
     react(),

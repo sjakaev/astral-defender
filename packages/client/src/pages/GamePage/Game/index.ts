@@ -1,3 +1,4 @@
+import withBase from '../../../helpers/withBase'
 import { NavigateFunction } from 'react-router-dom'
 import CanvasController from '../../../components/Canvas/controller'
 import { IGame } from '../../../components/Canvas/interfaces'
@@ -41,7 +42,7 @@ class Game implements IGame {
     public navigate: NavigateFunction
   ) {
     this.audioContext = new AudioContext()
-    this.background = new Background('/images/game-background.png')
+    this.background = new Background(withBase('/images/game-background.png'))
     this.Camera = new Camera(this)
     this.TextParticles = new TextParticles(this)
     this.Player = new Player(this)

@@ -1,3 +1,4 @@
+import withBase from '../../helpers/withBase'
 import { Button, Typography } from '@mui/material'
 import style from './styles.module.scss'
 import { Helmet } from 'react-helmet'
@@ -32,7 +33,11 @@ function Login() {
               Defender
             </Typography>
           </div>
-          <Button href="/game" variant="contained" color="primary" size="large">
+          <Button
+            href={withBase('/game')}
+            variant="contained"
+            color="primary"
+            size="large">
             Start
           </Button>
         </div>

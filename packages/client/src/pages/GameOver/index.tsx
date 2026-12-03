@@ -1,3 +1,4 @@
+import withBase from '../../helpers/withBase'
 import { useLocation } from 'react-router-dom'
 import { Button, Grid, Link, List, ListItem, Typography } from '@mui/material'
 import { Helmet } from 'react-helmet'
@@ -29,29 +30,29 @@ const GameOver = () => {
       </Grid>
       <List sx={{ width: '100%' }}>
         <ListItem className={styles.listItem}>
-          <img src="/images/time.png" alt="time" />
+          <img src={withBase('/images/time.png')} alt="time" />
           <span className={styles.listTextLabel}>time</span>
           {convertSeconds(time)}
         </ListItem>
         <ListItem className={styles.listItem}>
-          <img src="/images/monsters.png" alt="monsters" />
+          <img src={withBase('/images/monsters.png')} alt="monsters" />
           <span className={styles.listTextLabel}>monsters</span>
           {diedEnemies}
         </ListItem>
         <ListItem className={styles.listItem}>
-          <img src="/images/levels.png" alt="levels" />
+          <img src={withBase('/images/levels.png')} alt="levels" />
           <span className={styles.listTextLabel}>levels</span>
           {level}
           {/* <div>
             {hp && (
               <div className={styles.levelsItem}>
-                <img src="/images/heart.png" alt="HP" />
+                <img src={withBase('/images/heart.png')} alt="HP" />
                 <span>{hp}</span>
               </div>
             )}
             {level && (
               <div className={styles.levelsItem}>
-                <img src="/images/gun.png" alt="Gun" />
+                <img src={withBase('/images/gun.png')} alt="Gun" />
                 <span>{level}</span>
               </div>
             )}
@@ -65,11 +66,11 @@ const GameOver = () => {
         type="submit"
         variant="contained"
         color="primary"
-        href="/game">
+        href={withBase('/game')}>
         Restart
       </Button>
       <Button type="submit" variant="contained" color="secondary">
-        <Link href="/main_menu">Main menu</Link>
+        <Link href={withBase('/main_menu')}>Main menu</Link>
       </Button>
     </LayoutWithBgImage>
   )

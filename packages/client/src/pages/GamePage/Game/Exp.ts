@@ -1,3 +1,4 @@
+import withBase from '../../../helpers/withBase'
 import Game from '.'
 import { isPointInsideCircle, rand } from '../utils'
 import { SoundPlayer } from './SoundPlayer'
@@ -30,7 +31,7 @@ class Exps {
     this.soundPlayer.setVolume(0.2)
 
     this.sprite = new Image()
-    this.sprite.src = '/images/game/exp.png'
+    this.sprite.src = withBase('/images/game/exp.png')
 
     this.sprite.onload = () => {
       this.spriteIsLoaded = true

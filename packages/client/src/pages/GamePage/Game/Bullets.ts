@@ -1,3 +1,4 @@
+import withBase from '../../../helpers/withBase'
 import Game from '.'
 import { rand } from '../utils'
 import { SoundPlayer } from './SoundPlayer'
@@ -30,7 +31,7 @@ class Bullets {
     this.soundPlayer.setVolume(0.05)
 
     this.sprite = new Image()
-    this.sprite.src = '/images/game/bullet.png'
+    this.sprite.src = withBase('/images/game/bullet.png')
 
     this.sprite.onload = () => {
       this.spriteIsLoaded = true

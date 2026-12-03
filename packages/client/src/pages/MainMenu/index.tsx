@@ -1,3 +1,4 @@
+import withBase from '../../helpers/withBase'
 import { Button, Typography } from '@mui/material'
 import { Helmet } from 'react-helmet'
 import Clue from '../../components/Clue'
@@ -30,7 +31,7 @@ function MainMenu() {
         Astral Defender
       </Typography>
       <div className={styles['main-menu_buttons']}>
-        <Button href="/game" variant="contained" size="large">
+        <Button href={withBase('/game')} variant="contained" size="large">
           Start Game
         </Button>
       </div>

@@ -6,6 +6,7 @@ export default {
   testEnvironment: 'jsdom',
   testMatch: ['<rootDir>/src/**/*.test.{ts,tsx}'],
   errorOnDeprecated: true,
+  globals: { __BASE_PATH__: '/' },
   moduleNameMapper: {
     '\\.(css|scss)$': 'identity-obj-proxy',
   },

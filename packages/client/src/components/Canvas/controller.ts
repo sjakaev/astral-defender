@@ -1,3 +1,4 @@
+import withBase from '../../helpers/withBase'
 import { IGame } from './interfaces'
 
 class CanvasController {
@@ -12,7 +13,7 @@ class CanvasController {
     this.game.init()
 
     this.backgroundImage = new Image()
-    this.backgroundImage.src = '/images/game-background.png'
+    this.backgroundImage.src = withBase('/images/game-background.png')
   }
 
   initAnimate() {
@@ -46,7 +47,6 @@ class CanvasController {
   private clearCanvas(ctx: CanvasRenderingContext2D) {
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
   }
-
 
   stop() {
     if (this.animationFrameId) {
