@@ -74,7 +74,7 @@ function GamePage() {
         </IconButton>
         <Button
           sx={breakpointStyles}
-          href="/main_menu"
+          href="/"
           variant="contained"
           color="primary">
           Exit

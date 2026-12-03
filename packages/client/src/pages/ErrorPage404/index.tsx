@@ -12,7 +12,7 @@ function ErrorPage404() {
       </Helmet>
       <Button
         type="button"
-        href="/main_menu"
+        href="/"
         sx={{ marginBottom: '16vh', position: 'absolute' }}
         variant="contained">
         BACK TO MAIN MENU

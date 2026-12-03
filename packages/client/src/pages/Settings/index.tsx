@@ -141,7 +141,7 @@ const Settings = () => {
       <Button variant="contained" color="primary" href="/game">
         Start
       </Button>
-      <Button variant="contained" color="secondary" href="/main_menu">
+      <Button variant="contained" color="secondary" href="/">
         Main menu
       </Button>
     </LayoutWithBgImage>

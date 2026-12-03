@@ -1,9 +1,6 @@
 import Enemies from './Enemies'
 import Game from './'
-import {
-  DEFAULT_SETTINGS,
-  DIFFICULTY_PARAMS,
-} from '../../../helpers/settings'
+import { DEFAULT_SETTINGS } from '../../../helpers/settings'
 
 describe('Enemies', () => {
   let mockGame: Game
@@ -13,7 +10,6 @@ describe('Enemies', () => {
     mockGame = {
       audioContext: new AudioContext(),
       settings: DEFAULT_SETTINGS,
-      difficulty: DIFFICULTY_PARAMS.medium,
       CanvasWidth: 800,
       CanvasHeight: 600,
       GameTick: 0,

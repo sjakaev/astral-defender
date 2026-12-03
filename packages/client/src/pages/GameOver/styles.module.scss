@@ -42,3 +42,45 @@
     }
   }
 }
+
+.leaderboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  text-transform: uppercase;
+}
+
+.empty {
+  color: var(--primary-color-light);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+
+  th,
+  td {
+    padding: 0.8rem 0.4rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    color: var(--primary-color-light);
+    font-weight: 400;
+    border-bottom: 2px solid var(--primary-color-light);
+  }
+
+  .name {
+    max-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .current {
+    color: #2f464a;
+    background-color: var(--primary-color-light);
+  }
+}

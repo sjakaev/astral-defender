@@ -1,20 +1,24 @@
-import withBase from '../../helpers/withBase'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Button, Grid, Link, List, ListItem, Typography } from '@mui/material'
+import { Button, Grid, List, ListItem, Typography } from '@mui/material'
 import { Helmet } from 'react-helmet'
+import clsx from 'clsx'
 import LayoutWithBgImage from '../../components/LayoutWithBgImage'
 import styles from './styles.module.scss'
 import convertSeconds from '../../helpers/convertSeconds'
+import withBase from '../../helpers/withBase'
+import { ScoreRecord, loadLeaderboard } from '../../helpers/leaderboard'
 
 const GameOver = () => {
   const location = useLocation()
-  // No router state on a direct load or refresh
-  const {
-    nickname = '',
-    time = 0,
-    level = 0,
-    diedEnemies = 0,
-  } = location.state ?? {}
+  // No router state on a direct load or refresh: only the leaderboard is shown
+  const result = location.state
+  const [leaderboard, setLeaderboard] = useState<ScoreRecord[]>([])
+
+  // Read after mount to keep the first render equal to SSR
+  useEffect(() => {
+    setLeaderboard(loadLeaderboard())
+  }, [])
 
   return (
     <LayoutWithBgImage>
@@ -31,54 +35,74 @@ const GameOver = () => {
           Defender
         </Typography>
       </Grid>
-      {nickname && (
-        <Typography variant="h4" component="p" sx={{ width: '100%' }}>
-          {nickname}
-        </Typography>
+      {result && (
+        <List sx={{ width: '100%' }}>
+          <ListItem className={styles.listItem}>
+            <img src={withBase('/images/time.png')} alt="time" />
+            <span className={styles.listTextLabel}>time</span>
+            {convertSeconds(result.time)}
+          </ListItem>
+          <ListItem className={styles.listItem}>
+            <img src={withBase('/images/monsters.png')} alt="monsters" />
+            <span className={styles.listTextLabel}>monsters</span>
+            {result.diedEnemies}
+          </ListItem>
+          <ListItem className={styles.listItem}>
+            <img src={withBase('/images/levels.png')} alt="levels" />
+            <span className={styles.listTextLabel}>levels</span>
+            {result.level}
+          </ListItem>
+        </List>
       )}
-      <List sx={{ width: '100%' }}>
-        <ListItem className={styles.listItem}>
-          <img src={withBase('/images/time.png')} alt="time" />
-          <span className={styles.listTextLabel}>time</span>
-          {convertSeconds(time)}
-        </ListItem>
-        <ListItem className={styles.listItem}>
-          <img src={withBase('/images/monsters.png')} alt="monsters" />
-          <span className={styles.listTextLabel}>monsters</span>
-          {diedEnemies}
-        </ListItem>
-        <ListItem className={styles.listItem}>
-          <img src={withBase('/images/levels.png')} alt="levels" />
-          <span className={styles.listTextLabel}>levels</span>
-          {level}
-          {/* <div>
-            {hp && (
-              <div className={styles.levelsItem}>
-                <img src={withBase('/images/heart.png')} alt="HP" />
-                <span>{hp}</span>
-              </div>
-            )}
-            {level && (
-              <div className={styles.levelsItem}>
-                <img src={withBase('/images/gun.png')} alt="Gun" />
-                <span>{level}</span>
-              </div>
-            )}
-          </div> */}
-        </ListItem>
-      </List>
+      <div className={styles.leaderboard}>
+        <Typography variant="h4" component="h2">
+          Leaderboard
+        </Typography>
+        {leaderboard.length === 0 ? (
+          <p className={styles.empty}>No records yet</p>
+        ) : (
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Mode</th>
+                <th>Time</th>
+                <th>Kills</th>
+              </tr>
+            </thead>
+            <tbody>
+              {leaderboard.map((record, index) => (
+                <tr
+                  key={record.id}
+                  className={clsx(
+                    record.id === result?.recordId && styles.current
+                  )}>
+                  <td>{index + 1}</td>
+                  <td className={styles.name}>{record.nickname}</td>
+                  <td>
+                    {record.difficulty}
+                    {record.doubleSpeed && ' x2'}
+                  </td>
+                  <td>{convertSeconds(record.time)}</td>
+                  <td>{record.diedEnemies}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
       <Button
         sx={{
           marginRight: 'auto',
         }}
-        type="submit"
         variant="contained"
         color="primary"
         href="/game">
-        Restart
+        {result ? 'Restart' : 'Start'}
       </Button>
-      <Button type="submit" variant="contained" color="secondary">
-        <Link href="/main_menu">Main menu</Link>
+      <Button variant="contained" color="secondary" href="/">
+        Main menu
       </Button>
     </LayoutWithBgImage>
   )

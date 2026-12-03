@@ -3,6 +3,7 @@ import Game from '.'
 import { isPointInsideCircle } from '../utils'
 import { SoundPlayer } from './SoundPlayer'
 import recolorSuit from '../../../helpers/recolorSuit'
+import { DIFFICULTY_HP } from '../../../helpers/settings'
 
 class Player {
   game: Game
@@ -43,7 +44,7 @@ class Player {
     this.sprite = new Image()
     this.sprite.src = withBase('/images/game/player.png')
 
-    this.hp = this.game.difficulty.hp
+    this.hp = DIFFICULTY_HP[this.game.settings.difficulty]
     this.suitSprite = this.sprite
 
     this.sprite.onload = () => {
@@ -73,8 +74,6 @@ class Player {
       )
 
       ctx.globalAlpha = 1
-
-      this.renderNickname(ctx)
 
       ctx.save()
       ctx.fillStyle = 'white'
@@ -161,25 +160,6 @@ class Player {
         this.game.pause = true
       }
     }
-  }
-
-  private renderNickname(ctx: CanvasRenderingContext2D) {
-    const { nickname } = this.game.settings
-    if (!nickname) {
-      return
-    }
-
-    ctx.save()
-    ctx.font = '12px "Press Start 2P"'
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'bottom'
-    ctx.fillStyle = '#242424'
-    ctx.fillText(
-      nickname,
-      Math.floor(this.x + this.game.Camera.x + this.width / 2),
-      Math.floor(this.y + this.game.Camera.y)
-    )
-    ctx.restore()
   }
 
   upgrade(id: number) {

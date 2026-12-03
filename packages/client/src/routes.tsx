@@ -1,5 +1,5 @@
 import Login from './pages/Login'
-import MainMenu from './pages/MainMenu'
+import { Navigate } from 'react-router-dom'
 import ErrorPage404 from './pages/ErrorPage404'
 import ErrorPage from './pages/Error'
 import ErrorPage500 from './pages/Error500'
@@ -38,7 +38,8 @@ const routes = [
   },
   {
     path: '/main_menu',
-    element: <MainMenu />,
+    // The former main menu duplicated the start page; old links still work
+    element: <Navigate to="/" replace />,
   },
   {
     path: '/',

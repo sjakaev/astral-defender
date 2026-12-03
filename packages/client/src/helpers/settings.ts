@@ -22,14 +22,11 @@ export const SUIT_COLORS = [
 
 export const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard']
 
-// Medium keeps the original game balance
-export const DIFFICULTY_PARAMS: Record<
-  Difficulty,
-  { hp: number; spawnRate: number; enemySpeed: number }
-> = {
-  easy: { hp: 5, spawnRate: 140, enemySpeed: 0.8 },
-  medium: { hp: 3, spawnRate: 100, enemySpeed: 1 },
-  hard: { hp: 2, spawnRate: 70, enemySpeed: 1.25 },
+// Starting lives; medium keeps the original game balance
+export const DIFFICULTY_HP: Record<Difficulty, number> = {
+  easy: 5,
+  medium: 3,
+  hard: 2,
 }
 
 export const DEFAULT_SETTINGS: Settings = {

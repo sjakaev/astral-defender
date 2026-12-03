@@ -11,7 +11,8 @@ import Exps from './Exp'
 import Bullets from './Bullets'
 import Background from './Background'
 import { IJoystickUpdateEvent } from '../../../components/JoystickComponent/interfaces'
-import { DIFFICULTY_PARAMS, loadSettings } from '../../../helpers/settings'
+import { loadSettings } from '../../../helpers/settings'
+import { DEFAULT_NICKNAME, addScoreRecord } from '../../../helpers/leaderboard'
 
 class Game implements IGame {
   Camera: Camera
@@ -22,7 +23,6 @@ class Game implements IGame {
   Bullets: Bullets
   audioContext: AudioContext
   settings = loadSettings()
-  difficulty = DIFFICULTY_PARAMS[this.settings.difficulty]
   // Game ticks per rendered frame
   speed = this.settings.doubleSpeed ? 2 : 1
   canvas?: CanvasController
@@ -35,7 +35,8 @@ class Game implements IGame {
   background: Background
 
   pause = false
-  spawnRate = this.difficulty.spawnRate
+  finished = false
+  spawnRate = 100
   minEnemyLevel = 1
   maxEnemyLevel = 1
   bossChance = 1000
@@ -282,14 +283,25 @@ class Game implements IGame {
   }
 
   private finishGame() {
-    this.navigate('/gameOver', {
-      state: {
-        nickname: this.settings.nickname,
-        time: this.timer,
-        level: this.Player.level,
-        diedEnemies: this.Enemies.diedEnemies,
-      },
+    // Called on every tick until the page changes: the result is saved once
+    if (this.finished) {
+      return
+    }
+    this.finished = true
+
+    const result = {
+      time: this.timer,
+      level: this.Player.level,
+      diedEnemies: this.Enemies.diedEnemies,
+    }
+    const recordId = addScoreRecord({
+      ...result,
+      nickname: this.settings.nickname.trim() || DEFAULT_NICKNAME,
+      difficulty: this.settings.difficulty,
+      doubleSpeed: this.settings.doubleSpeed,
     })
+
+    this.navigate('/gameOver', { state: { ...result, recordId } })
   }
 }
 
