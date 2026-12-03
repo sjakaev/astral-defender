@@ -1,4 +1,3 @@
-import withBase from '../../helpers/withBase'
 import { Helmet } from 'react-helmet'
 import { Button } from '@mui/material'
 import styles from './styles.module.scss'
@@ -13,7 +12,7 @@ function ErrorPage404() {
       </Helmet>
       <Button
         type="button"
-        href={withBase('/main_menu')}
+        href="/main_menu"
         sx={{ marginBottom: '16vh', position: 'absolute' }}
         variant="contained">
         BACK TO MAIN MENU

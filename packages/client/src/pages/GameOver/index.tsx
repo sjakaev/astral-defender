@@ -66,11 +66,11 @@ const GameOver = () => {
         type="submit"
         variant="contained"
         color="primary"
-        href={withBase('/game')}>
+        href="/game">
         Restart
       </Button>
       <Button type="submit" variant="contained" color="secondary">
-        <Link href={withBase('/main_menu')}>Main menu</Link>
+        <Link href="/main_menu">Main menu</Link>
       </Button>
     </LayoutWithBgImage>
   )

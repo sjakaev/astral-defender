@@ -1,4 +1,3 @@
-import withBase from '../../helpers/withBase'
 import { Helmet } from 'react-helmet'
 import { Button } from '@mui/material'
 
@@ -16,7 +15,7 @@ const Page = ({ title }: PageProps) => {
       </Helmet>
       <div className="container">
         <h1>{title}</h1>
-        <Button variant="contained" href={withBase('/')}>
+        <Button variant="contained" href="/">
           Back to main menu
         </Button>
       </div>

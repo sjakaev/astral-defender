@@ -1,4 +1,3 @@
-import withBase from '../../helpers/withBase'
 import { useCallback, useEffect, useState, useRef } from 'react'
 import { Helmet } from 'react-helmet'
 import Cards from './Game/Cards'
@@ -75,7 +74,7 @@ function GamePage() {
         </IconButton>
         <Button
           sx={breakpointStyles}
-          href={withBase('/main_menu')}
+          href="/main_menu"
           variant="contained"
           color="primary">
           Exit
