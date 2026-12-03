@@ -5,13 +5,11 @@ import { Helmet } from 'react-helmet'
 import LayoutWithBgImage from '../../components/LayoutWithBgImage'
 import styles from './styles.module.scss'
 import convertSeconds from '../../helpers/convertSeconds'
-import { useAppSelector } from '../../hooks/reduxHooks'
 
 const GameOver = () => {
   const location = useLocation()
-  const { time, level, diedEnemies } = location.state
-
-  const user = useAppSelector(state => state.user)
+  // No router state on a direct load or refresh
+  const { time = 0, level = 0, diedEnemies = 0 } = location.state ?? {}
 
   return (
     <LayoutWithBgImage>

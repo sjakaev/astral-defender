@@ -51,8 +51,9 @@ class CanvasController {
   stop() {
     if (this.animationFrameId) {
       cancelAnimationFrame(this.animationFrameId)
-      this.game.destroy()
     }
+    // Always destroy: the game may still be waiting for sprites to load
+    this.game.destroy()
   }
 
   pause() {

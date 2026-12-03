@@ -206,7 +206,7 @@ class Player {
       //increase reload speed
       case 3:
         {
-          this.reloadTime = Math.floor(this.reloadTime / 1.25)
+          this.reloadTime = Math.max(1, Math.floor(this.reloadTime / 1.25))
           this.game.TextParticles.createTextParticles(
             '-25% reload time',
             this.x + this.width / 2,

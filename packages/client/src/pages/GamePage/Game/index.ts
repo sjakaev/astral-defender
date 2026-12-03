@@ -36,6 +36,8 @@ class Game implements IGame {
   bossChance = 1000
 
   destroyers: Array<() => void> = []
+  // Changes on every init/destroy so a stale pending init can detect it was cancelled
+  private initId = 0
 
   constructor(
     public setShowCards: React.Dispatch<React.SetStateAction<boolean>>,
@@ -52,15 +54,36 @@ class Game implements IGame {
   }
 
   init() {
+    const initId = ++this.initId
+
     Promise.all(
       [this.Player, this.Enemies, this.Bullets, this.Exp].map(
         component =>
-          new Promise(resolve => {
-            component.spriteIsLoaded = true
-            component.sprite.onload = resolve
+          new Promise<void>((resolve, reject) => {
+            const { sprite } = component
+            const onLoad = () => {
+              component.spriteIsLoaded = true
+              resolve()
+            }
+
+            // The sprite starts loading in the constructor and may already be done
+            if (sprite.complete && sprite.naturalWidth > 0) {
+              onLoad()
+              return
+            }
+            sprite.addEventListener('load', onLoad, { once: true })
+            sprite.addEventListener(
+              'error',
+              () => reject(new Error(`Failed to load sprite: ${sprite.src}`)),
+              { once: true }
+            )
           })
       )
     ).then(() => {
+      if (initId !== this.initId) {
+        return
+      }
+
       this.initAnimate()
 
       this.destroyers.push(this.initListeners())
@@ -118,9 +141,14 @@ class Game implements IGame {
   handleJoystickMove = (event: IJoystickUpdateEvent) => {
     const { x, y } = event
 
-    const magnitude = Math.sqrt(x! * x! + y! * y!)
-    const normalizedX = x! / magnitude
-    const normalizedY = y! / magnitude
+    const magnitude = Math.hypot(x ?? 0, y ?? 0)
+    if (!x && !y) {
+      this.handleJoystickStop()
+      return
+    }
+
+    const normalizedX = (x ?? 0) / magnitude
+    const normalizedY = (y ?? 0) / magnitude
 
     this.Player.vx = normalizedX * this.Player.speed
     this.Player.vy = -normalizedY * this.Player.speed
@@ -179,7 +207,9 @@ class Game implements IGame {
   }
 
   destroy() {
+    this.initId++
     this.destroyers.forEach(func => func())
+    this.destroyers = []
   }
 
   handleUpgrade(id: number) {
