@@ -13,7 +13,7 @@ class CanvasController {
     this.game.init()
 
     this.backgroundImage = new Image()
-    this.backgroundImage.src = withBase('/images/game-background.png')
+    this.backgroundImage.src = withBase('/images/game-background.webp')
   }
 
   initAnimate() {

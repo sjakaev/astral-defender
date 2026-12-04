@@ -29,7 +29,12 @@ export default defineConfig({
     react(),
     VitePWA({
       strategies: 'injectManifest',
-      includeAssets: ['images/**/*.png', 'svg/*.svg'],
+      // Precached for offline play; the error page images load only when shown
+      includeAssets: [
+        'images/**/*.png',
+        'images/game-background.webp',
+        'svg/clue.svg',
+      ],
       // Added to a phone home screen, the game opens without browser toolbars
       manifest: {
         name: 'Astral Defender',
@@ -53,7 +58,8 @@ export default defineConfig({
         ],
       },
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,ttf,eot,woff2,woff}'],
+        // Every current browser uses woff2, older font formats stay for fallback only
+        globPatterns: ['**/*.{js,css,html,woff2}'],
       },
     }),
   ],

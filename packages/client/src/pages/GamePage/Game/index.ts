@@ -60,7 +60,7 @@ class Game implements IGame {
   ) {
     this.audioContext = new AudioContext()
     this.updateViewSize()
-    this.background = new Background(withBase('/images/game-background.png'))
+    this.background = new Background(withBase('/images/game-background.webp'))
     this.Camera = new Camera(this)
     this.TextParticles = new TextParticles(this)
     this.Player = new Player(this)
