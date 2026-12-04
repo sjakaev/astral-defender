@@ -69,7 +69,7 @@ class Game implements IGame {
     this.Bullets = new Bullets(this)
 
     if (this.settings.music) {
-      this.music = new Audio(withBase('/audio/monster-hunt.mp3'))
+      this.music = new Audio(withBase('/audio/monster-hunt.m4a'))
       this.music.loop = true
       this.music.volume = 0.5
     }
