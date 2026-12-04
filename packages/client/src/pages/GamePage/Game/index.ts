@@ -12,6 +12,7 @@ import Bullets from './Bullets'
 import Background from './Background'
 import { IJoystickUpdateEvent } from '../../../components/JoystickComponent/interfaces'
 import { loadSettings } from '../../../helpers/settings'
+import { getAudioContext } from '../../../helpers/audioContext'
 import { DEFAULT_NICKNAME, addScoreRecord } from '../../../helpers/leaderboard'
 
 // Shorter screen side, in game pixels: smaller screens get a zoomed-out view
@@ -58,7 +59,7 @@ class Game implements IGame {
     public navigate: NavigateFunction,
     public setPaused: React.Dispatch<React.SetStateAction<boolean>>
   ) {
-    this.audioContext = new AudioContext()
+    this.audioContext = getAudioContext()
     this.updateViewSize()
     this.background = new Background(withBase('/images/game-background.webp'))
     this.Camera = new Camera(this)

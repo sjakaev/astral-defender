@@ -35,8 +35,14 @@ const Guide = () => {
         <img
           className={styles.image}
           src={withBase('/images/guide.png')}
-          alt="guide"
+          alt="Move with WASD or the arrow keys"
         />
+        <div className={styles.touchControls}>
+          <div className={styles.joystick}>
+            <span />
+          </div>
+          <p>Drag the joystick to move. You shoot where you move.</p>
+        </div>
         <ul className={styles.monsterList}>
           <li className={styles.monsterListItem}>
             <img

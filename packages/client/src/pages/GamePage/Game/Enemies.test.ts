@@ -45,6 +45,8 @@ describe('Enemies', () => {
   })
 
   test('should create enemy objects', () => {
+    // A level 1 enemy has speed 1, higher levels are faster
+    mockGame.maxEnemyLevel = 1
     enemies.createEnemy()
     expect(enemies.state.length).toBe(1)
     expect(enemies.state[0]).toMatchObject({

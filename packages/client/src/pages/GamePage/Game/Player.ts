@@ -80,6 +80,7 @@ class Player {
       ctx.fillRect(0, 0, this.game.CanvasWidth, 10)
       ctx.fillStyle = 'rgb(55, 150, 155)'
       ctx.fillRect(0, 0, (this.exp / this.nextExp) * this.game.CanvasWidth, 10)
+      ctx.restore()
 
       this.x += this.vx
       this.y += this.vy

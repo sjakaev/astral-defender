@@ -12,6 +12,18 @@ manifest?.forEach(
   }
 )
 
+const isHashedAsset = url => new URL(url).pathname.includes('/assets/');
+
+const fetchAndCache = request =>
+  fetch(request).then(response => {
+    if (response && response.status === 200 && response.type === 'basic') {
+      const responseToCache = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(request, responseToCache));
+    }
+
+    return response;
+  });
+
 self.addEventListener("install", event => {
   self.skipWaiting();
   event.waitUntil(
@@ -43,32 +55,28 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  if (event.request.method !== 'GET') {
+    return;
+  }
+
+  // Files in /assets/ have a content hash in their name and never change.
+  // Other files keep their name across deploys: the cached copy is served at once
+  // and refreshed in the background, so the next visit gets the new version
   event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        if (response) {
-          return response;
-        }
+    caches.match(event.request).then(cached => {
+      if (cached && isHashedAsset(event.request.url)) {
+        return cached;
+      }
 
-        const fetchRequest = event.request.clone();
+      const network = fetchAndCache(event.request);
+      if (cached) {
+        event.waitUntil(network.catch(() => undefined));
+        return cached;
+      }
 
-        return fetch(fetchRequest)
-          .then(response => {
-            if (!response || response.status !== 200 || response.type !== 'basic') {
-              return response;
-            }
-
-            const responseToCache = response.clone();
-
-            caches.open(CACHE_NAME)
-              .then(cache => {
-                cache.put(event.request, responseToCache);
-              });
-
-            return response;
-          }
-          );
-      }));
+      return network;
+    })
+  );
 });
 
 self.addEventListener("activate", event => {
