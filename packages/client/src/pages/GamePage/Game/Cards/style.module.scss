@@ -69,9 +69,9 @@
       }
     }
 
-    // Touch screens keep the hover state after a tap
+    // Picked with the mouse or the arrow keys; touch screens have no selection
     @media (hover: hover) {
-      &:hover {
+      &.selected {
         transform: translateY(-6vh) scale(1.1);
         box-shadow: 0 0 0 5px #323232, 0 0 10vh #fff;
       }
