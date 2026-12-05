@@ -1,8 +1,9 @@
 .joystick {
   display: none;
   position: absolute;
-  bottom: 35px;
-  left: 35px;
+  // Away from the screen edges, where the thumb rests comfortably
+  bottom: max(48px, 10vmin);
+  right: max(48px, 10vmin);
   z-index: 1000;
 
   // Touch screens, including phones held in landscape

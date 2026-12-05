@@ -20,15 +20,16 @@ function GamePage() {
   const navigate = useNavigate()
   const [game, setGame] = useState<Game | null>(null)
   const { isFullScreen, toggleFullScreen } = useFullScreen()
-  // iPhone Safari has no fullscreen API for pages
+  // Shown on computers only: phones play fine without it, and iPhone has no fullscreen API
   const [canFullScreen, setCanFullScreen] = useState(false)
 
   useEffect(() => {
+    const isSupported = Boolean(
+      document.fullscreenEnabled ||
+        document.documentElement.webkitRequestFullscreen
+    )
     setCanFullScreen(
-      Boolean(
-        document.fullscreenEnabled ||
-          document.documentElement.webkitRequestFullscreen
-      )
+      isSupported && !window.matchMedia('(pointer: coarse)').matches
     )
   }, [])
 

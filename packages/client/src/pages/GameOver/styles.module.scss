@@ -10,9 +10,15 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 
-  // Fits a phone screen
+  // The menu column is narrower than the screen on tablets and laptops,
+  // so the title is sized by the column: 6 letters take 3/4 of its width
   h1:first-child {
     font-size: clamp(2.5rem, 13vw, 5.3rem);
+    font-size: min(5.3rem, 12.5cqi);
+  }
+
+  h1:last-child {
+    font-size: min(2.3rem, 9cqi);
   }
 }
 

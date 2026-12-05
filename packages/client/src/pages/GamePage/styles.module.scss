@@ -25,12 +25,14 @@
     right: 76px;
   }
 
-  // The joystick takes the bottom left corner on touch screens
+  // The joystick takes the bottom right corner on touch screens
   @media (max-width: 767px), (pointer: coarse) {
-    bottom: 20px;
-    right: 16px;
+    bottom: max(32px, 6vmin);
+    left: max(24px, 5vmin);
+    right: auto;
+    // A column stays clear of the joystick even on narrow phones
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-start;
   }
 }
 

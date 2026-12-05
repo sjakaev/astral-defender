@@ -8,6 +8,12 @@
 }
 
 .contentBlock {
+  // Portrait screens of any width get the full-width menu, like phones
+  @media (orientation: portrait) {
+    flex-basis: 100% !important;
+    max-width: 100% !important;
+  }
+
   background-color: #2f464ab2;
   height: 100vh;
   height: 100dvh;
@@ -28,6 +34,8 @@
     width: 470px;
     max-width: 100%;
     gap: 3.8rem;
+    // Lets the content size itself by the column width (cqi units)
+    container-type: inline-size;
 
     @include xs {
       padding: 2.4rem 1.6rem;
