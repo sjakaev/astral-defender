@@ -229,14 +229,14 @@ class Game implements IGame {
   handleJoystickMove = (event: IJoystickUpdateEvent) => {
     const { x, y } = event
 
-    const magnitude = Math.hypot(x ?? 0, y ?? 0)
-    if (!x && !y) {
+    const magnitude = Math.hypot(x, y)
+    if (magnitude === 0) {
       this.handleJoystickStop()
       return
     }
 
-    const normalizedX = (x ?? 0) / magnitude
-    const normalizedY = (y ?? 0) / magnitude
+    const normalizedX = x / magnitude
+    const normalizedY = y / magnitude
 
     this.Player.vx = normalizedX * this.Player.speed
     this.Player.vy = -normalizedY * this.Player.speed

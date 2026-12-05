@@ -62,6 +62,12 @@ function GamePage() {
         <title>Astral Defender</title>
         <meta name="description" content="Game Astral Defender" />
       </Helmet>
+      {game && <Canvas game={game} />}
+      {/* Before the overlays: the cards and the pause screen stay on top of the joystick zone */}
+      <JoystickComponent
+        onMove={handleJoystickMove}
+        onStop={handleJoystickStop}
+      />
       {showCards && <Cards upgradePick={handleUpgrade} />}
       {paused && (
         <div className={styles.pause}>
@@ -75,11 +81,6 @@ function GamePage() {
           <p className={styles.pause_hint}>or press Esc</p>
         </div>
       )}
-      {game && <Canvas game={game} />}
-      <JoystickComponent
-        onMove={handleJoystickMove}
-        onStop={handleJoystickStop}
-      />
       <div className={styles.button_container}>
         <IconButton
           aria-label="Pause"

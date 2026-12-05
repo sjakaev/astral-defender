@@ -1,13 +1,51 @@
-.joystick {
+// Base size: keep in sync with RADIUS in JoystickComponent.tsx
+$base-size: 150px;
+$stick-size: 100px;
+
+.zone {
   display: none;
   position: absolute;
-  // Away from the screen edges, where the thumb rests comfortably
-  bottom: max(88px, 14vmin);
-  right: max(72px, 12vmin);
-  z-index: 1000;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  touch-action: none;
 
   // Touch screens, including phones held in landscape
   @media (max-width: 767px), (pointer: coarse) {
     display: block;
   }
+}
+
+.base {
+  position: absolute;
+  // Resting place: a hint of where to put the thumb
+  right: max(72px, 12vmin);
+  bottom: max(88px, 14vmin);
+  width: $base-size;
+  height: $base-size;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.2s;
+
+  // Centered under the finger while it is down
+  &.active {
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    transition: none;
+  }
+}
+
+.stick {
+  position: absolute;
+  top: calc(50% - #{$stick-size} / 2);
+  left: calc(50% - #{$stick-size} / 2);
+  width: $stick-size;
+  height: $stick-size;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
 }

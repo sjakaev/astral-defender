@@ -1,12 +1,10 @@
+// Stick position: -1..1 on each axis, y grows upwards
 export interface IJoystickUpdateEvent {
-  type: 'move' | 'stop' | 'start';
-  x: number | null;
-  y: number | null;
-  direction: 'FORWARD' | 'RIGHT' | 'LEFT' | 'BACKWARD' | null;
-  distance: number | null;
+  x: number
+  y: number
 }
 
 export interface JoystickComponentProps {
-  onMove: (event: IJoystickUpdateEvent) => void;
-  onStop: (event: IJoystickUpdateEvent) => void;
+  onMove: (event: IJoystickUpdateEvent) => void
+  onStop: () => void
 }
