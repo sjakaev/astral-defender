@@ -13,8 +13,13 @@ interface Point {
   y: number
 }
 
-// Appears wherever the finger touches the right half of the screen
-const JoystickComponent = ({ onMove, onStop }: JoystickComponentProps) => {
+// Appears wherever the finger touches its half of the screen
+const JoystickComponent = ({
+  onMove,
+  onStop,
+  side = 'right',
+  variant = 'move',
+}: JoystickComponentProps) => {
   const pointerId = useRef<number | null>(null)
   const originRef = useRef<Point | null>(null)
   const [origin, setOrigin] = useState<Point | null>(null)
@@ -73,7 +78,7 @@ const JoystickComponent = ({ onMove, onStop }: JoystickComponentProps) => {
 
   return (
     <div
-      className={styles.zone}
+      className={clsx(styles.zone, styles[side])}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -82,7 +87,7 @@ const JoystickComponent = ({ onMove, onStop }: JoystickComponentProps) => {
         className={clsx(styles.base, origin && styles.active)}
         style={origin ? { left: origin.x, top: origin.y } : undefined}>
         <div
-          className={styles.stick}
+          className={clsx(styles.stick, styles[variant])}
           style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
         />
       </div>

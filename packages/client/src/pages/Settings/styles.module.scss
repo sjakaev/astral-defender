@@ -152,3 +152,12 @@
     outline-offset: 2px;
   }
 }
+
+.hint {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.8em;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--primary-color-light);
+}

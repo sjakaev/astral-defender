@@ -146,6 +146,20 @@ const Settings = () => {
           <span className={styles.checkmark} />
           <span>Music</span>
         </label>
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={settings.twinStick}
+            onChange={event => update({ twinStick: event.target.checked })}
+          />
+          <span className={styles.checkmark} />
+          <span>
+            Twin-stick
+            <span className={styles.hint}>
+              WASD move, arrows shoot. Two joysticks on touch screens
+            </span>
+          </span>
+        </label>
       </div>
       <Button variant="contained" color="primary" href="/game">
         Start

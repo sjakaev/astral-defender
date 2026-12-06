@@ -6,6 +6,8 @@ export interface Settings {
   difficulty: Difficulty
   doubleSpeed: boolean
   music: boolean
+  // Move and shoot independently: WASD + arrows, or two joysticks
+  twinStick: boolean
 }
 
 export const NICKNAME_MAX_LENGTH = 12
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS: Settings = {
   difficulty: 'medium',
   doubleSpeed: false,
   music: false,
+  twinStick: false,
 }
 
 const STORAGE_KEY = 'astral-defender-settings'
@@ -55,6 +58,7 @@ export const loadSettings = (): Settings => {
         : DEFAULT_SETTINGS.difficulty,
       doubleSpeed: Boolean(settings.doubleSpeed),
       music: Boolean(settings.music),
+      twinStick: Boolean(settings.twinStick),
     }
   } catch {
     // No storage (SSR, private mode) or corrupted value

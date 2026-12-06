@@ -1,3 +1,4 @@
+import { DEFAULT_SETTINGS } from '../../../helpers/settings'
 import Bullets from './Bullets'
 import Game from './'
 
@@ -12,6 +13,7 @@ describe('Bullets class', () => {
       CanvasWidth: 800,
       CanvasHeight: 600,
       GameTick: 0,
+      settings: DEFAULT_SETTINGS,
       Player: {
         x: 50,
         y: 50,

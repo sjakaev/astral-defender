@@ -6,9 +6,16 @@ $stick-size: 100px;
   display: none;
   position: absolute;
   top: 0;
-  right: 0;
   bottom: 0;
   width: 50%;
+
+  &.right {
+    right: 0;
+  }
+
+  &.left {
+    left: 0;
+  }
   touch-action: none;
 
   // Touch screens, including phones held in landscape
@@ -30,8 +37,14 @@ $stick-size: 100px;
   pointer-events: none;
   transition: opacity 0.2s;
 
+  .left & {
+    right: auto;
+    left: max(72px, 12vmin);
+  }
+
   // Centered under the finger while it is down
-  &.active {
+  &.active,
+  .left &.active {
     right: auto;
     bottom: auto;
     transform: translate(-50%, -50%);
@@ -48,4 +61,8 @@ $stick-size: 100px;
   height: $stick-size;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.8);
+}
+
+.aim {
+  background-color: rgba(255, 120, 120, 0.85);
 }

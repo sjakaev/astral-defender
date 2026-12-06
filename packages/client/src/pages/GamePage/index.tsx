@@ -6,6 +6,7 @@ import Game from './Game'
 import { useNavigate } from 'react-router-dom'
 import Canvas from '../../components/Canvas'
 import { Button } from '@mui/material'
+import clsx from 'clsx'
 import IconButton from '@mui/material/IconButton'
 import FullscreenIcon from '@mui/icons-material/Fullscreen'
 import FullscreenExitIcon from '@mui/icons-material/FullscreenExit'
@@ -55,6 +56,15 @@ function GamePage() {
     game?.handleJoystickStop()
   }, [game])
 
+  const handleAimMove = useCallback(
+    (event: IJoystickUpdateEvent) => game?.handleAimMove(event),
+    [game]
+  )
+
+  const handleAimStop = useCallback(() => game?.handleAimStop(), [game])
+
+  const twinStick = game?.settings.twinStick ?? false
+
   return (
     <div className={styles.canvas_container}>
       <Helmet>
@@ -65,9 +75,18 @@ function GamePage() {
       {game && <Canvas game={game} />}
       {/* Before the overlays: the cards and the pause screen stay on top of the joystick zone */}
       <JoystickComponent
+        side={twinStick ? 'left' : 'right'}
         onMove={handleJoystickMove}
         onStop={handleJoystickStop}
       />
+      {twinStick && (
+        <JoystickComponent
+          side="right"
+          variant="aim"
+          onMove={handleAimMove}
+          onStop={handleAimStop}
+        />
+      )}
       {showCards && <Cards upgradePick={handleUpgrade} />}
       {paused && (
         <div className={styles.pause}>
@@ -81,7 +100,12 @@ function GamePage() {
           <p className={styles.pause_hint}>or press Esc</p>
         </div>
       )}
-      <div className={styles.button_container}>
+      <div
+        className={clsx(
+          styles.button_container,
+          // Both bottom corners belong to the joysticks
+          twinStick && styles.button_container_top
+        )}>
         <IconButton
           aria-label="Pause"
           onClick={game?.togglePause}

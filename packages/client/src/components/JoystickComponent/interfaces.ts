@@ -7,4 +7,8 @@ export interface IJoystickUpdateEvent {
 export interface JoystickComponentProps {
   onMove: (event: IJoystickUpdateEvent) => void
   onStop: () => void
+  // Half of the screen it listens to
+  side?: 'left' | 'right'
+  // The shooting joystick has a red stick
+  variant?: 'move' | 'aim'
 }

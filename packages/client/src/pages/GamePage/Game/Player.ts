@@ -16,6 +16,9 @@ class Player {
   speed = 3 //max speed 16
   vx = 0
   vy = 0
+  // Twin-stick aim, screen coordinates; zero when the player is not shooting
+  aimX = 0
+  aimY = 0
   frameSize = 16
   frameLine = 0
   frame = 0
@@ -85,10 +88,16 @@ class Player {
       this.x += this.vx
       this.y += this.vy
 
+      // The astronaut faces where he shoots, or where he goes when not shooting
+      const isAiming = this.aimX !== 0 || this.aimY !== 0
+      const facingX = isAiming ? this.aimX : this.vx
+      const facingY = isAiming ? this.aimY : this.vy
+
       if (this.vx === 0 && this.vy === 0) {
         this.frame = 0
-      } else {
-        let angle = Math.atan2(-this.vy, this.vx) * (180 / Math.PI)
+      }
+      if (facingX !== 0 || facingY !== 0) {
+        let angle = Math.atan2(-facingY, facingX) * (180 / Math.PI)
         if (angle < 0) angle += 360
 
         let frameLineIndex = 0
@@ -115,12 +124,12 @@ class Player {
         }
 
         this.frameLine = frameLineIndex * this.frameSize
+      }
 
-        const magnitude = Math.sqrt(this.vx * this.vx + this.vy * this.vy)
-        if (magnitude !== 0) {
-          this.lastDirectionX = this.vx / magnitude
-          this.lastDirectionY = this.vy / magnitude
-        }
+      const magnitude = Math.sqrt(this.vx * this.vx + this.vy * this.vy)
+      if (magnitude !== 0) {
+        this.lastDirectionX = this.vx / magnitude
+        this.lastDirectionY = this.vy / magnitude
       }
 
       if (

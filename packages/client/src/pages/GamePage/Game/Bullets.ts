@@ -21,6 +21,7 @@ class Bullets {
   game: Game
   soundPlayer: SoundPlayer
   state: Bullet[] = []
+  lastShotTick = -Infinity
 
   sprite: HTMLImageElement
   spriteIsLoaded = false
@@ -115,27 +116,48 @@ class Bullets {
     }
   }
 
+  // Unit vector of the next shot, or null when nothing should be fired
+  private getShotDirection() {
+    const { Player } = this.game
+
+    // Twin-stick: shoots only while aiming, like in arena shooters
+    if (this.game.settings.twinStick) {
+      const aim = Math.hypot(Player.aimX, Player.aimY)
+      return aim ? { x: Player.aimX / aim, y: Player.aimY / aim } : null
+    }
+
+    // Classic: shoots where the player goes, or went last
+    const speed = Math.hypot(Player.vx, Player.vy)
+    return speed
+      ? { x: Player.vx / speed, y: Player.vy / speed }
+      : { x: Player.lastDirectionX, y: Player.lastDirectionY }
+  }
+
+  private isReloaded() {
+    const { GameTick, Player, settings } = this.game
+
+    if (!settings.twinStick) {
+      return GameTick % Player.reloadTime === 0
+    }
+    // Twin-stick fires at once when aiming starts, then at the reload rate
+    return GameTick - this.lastShotTick >= Player.reloadTime
+  }
+
   createBullet() {
-    if (this.game.GameTick % this.game.Player.reloadTime === 0) {
-      let dirX = this.game.Player.lastDirectionX
-      let dirY = this.game.Player.lastDirectionY
+    const direction = this.getShotDirection()
+    if (!direction) {
+      return
+    }
 
-      const playerVx = this.game.Player.vx
-      const playerVy = this.game.Player.vy
-      const magnitude = Math.sqrt(playerVx * playerVx + playerVy * playerVy)
-
-      if (magnitude !== 0) {
-        dirX = playerVx / magnitude
-        dirY = playerVy / magnitude
-      }
-
+    if (this.isReloaded()) {
+      this.lastShotTick = this.game.GameTick
       this.state.push({
         width: 70,
         height: 70,
         x: this.game.Player.x,
         y: this.game.Player.y,
-        vx: dirX,
-        vy: dirY,
+        vx: direction.x,
+        vy: direction.y,
         damage: this.game.Player.damage,
         speed: 5 + this.game.Player.speed,
         frameSize: 16,
@@ -152,8 +174,8 @@ class Bullets {
         height: 85,
         x: this.game.Player.x,
         y: this.game.Player.y,
-        vx: this.game.Player.lastDirectionX,
-        vy: this.game.Player.lastDirectionY,
+        vx: direction.x,
+        vy: direction.y,
         damage: 6,
         speed: 8 + this.game.Player.speed,
         frameSize: 16,

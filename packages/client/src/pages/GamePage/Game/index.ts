@@ -158,19 +158,28 @@ class Game implements IGame {
       updatePlayerVelocity()
     }
 
+    // -1, 0 or 1 along one axis
+    const axis = (negative: string[], positive: string[]) =>
+      Number(positive.some(code => pressedKeys[code])) -
+      Number(negative.some(code => pressedKeys[code]))
+
+    // Twin-stick keeps the arrows for shooting
+    const { twinStick } = this.settings
+    const moveKeys = {
+      left: twinStick ? ['KeyA'] : ['KeyA', 'ArrowLeft'],
+      right: twinStick ? ['KeyD'] : ['KeyD', 'ArrowRight'],
+      up: twinStick ? ['KeyW'] : ['KeyW', 'ArrowUp'],
+      down: twinStick ? ['KeyS'] : ['KeyS', 'ArrowDown'],
+    }
+
     const updatePlayerVelocity = () => {
-      this.Player.vx =
-        (pressedKeys['KeyD'] || pressedKeys['ArrowRight']
-          ? this.Player.speed
-          : 0) -
-        (pressedKeys['KeyA'] || pressedKeys['ArrowLeft']
-          ? this.Player.speed
-          : 0)
-      this.Player.vy =
-        (pressedKeys['KeyS'] || pressedKeys['ArrowDown']
-          ? this.Player.speed
-          : 0) -
-        (pressedKeys['KeyW'] || pressedKeys['ArrowUp'] ? this.Player.speed : 0)
+      this.Player.vx = axis(moveKeys.left, moveKeys.right) * this.Player.speed
+      this.Player.vy = axis(moveKeys.up, moveKeys.down) * this.Player.speed
+
+      if (twinStick) {
+        this.Player.aimX = axis(['ArrowLeft'], ['ArrowRight'])
+        this.Player.aimY = axis(['ArrowUp'], ['ArrowDown'])
+      }
     }
 
     // Mobile browsers start sound only after the player touches the page
@@ -245,6 +254,16 @@ class Game implements IGame {
   handleJoystickStop = () => {
     this.Player.vx = 0
     this.Player.vy = 0
+  }
+
+  handleAimMove = ({ x, y }: IJoystickUpdateEvent) => {
+    this.Player.aimX = x
+    this.Player.aimY = -y
+  }
+
+  handleAimStop = () => {
+    this.Player.aimX = 0
+    this.Player.aimY = 0
   }
 
   private updateTimer() {
