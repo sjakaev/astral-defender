@@ -5,6 +5,18 @@ import { SoundPlayer } from './SoundPlayer'
 import recolorSuit from '../../../helpers/recolorSuit'
 import { DIFFICULTY_HP } from '../../../helpers/settings'
 
+// The helmet of a standing frame; on step frames it is lifted by one pixel
+const HELMET_TOP = 1
+const HELMET_HEIGHT = 8
+// Helmet center in each sprite row: the rows are not aligned with each other
+const HELMET_CENTERS = [7.5, 7, 6.5, 6.5, 7.5, 8.5, 8.5, 8]
+
+// Sprite rows go clockwise by 45 degrees, starting from the one looking down
+const getFrameRow = (x: number, y: number) => {
+  const degrees = Math.atan2(y, x) * (180 / Math.PI)
+  return (Math.round((degrees - 90) / 45) + 8) % 8
+}
+
 class Player {
   game: Game
   soundPlayer: SoundPlayer
@@ -22,6 +34,8 @@ class Player {
   frameSize = 16
   frameLine = 0
   frame = 0
+  // Sprite row of the helmet, differs from the body when running and shooting apart
+  helmetLine = 0
   lastDirectionX = 0
   lastDirectionY = 1
   reloadTime = 65
@@ -37,6 +51,8 @@ class Player {
   sprite: HTMLImageElement
   // The sprite repainted to the suit color from the settings
   suitSprite: CanvasImageSource
+  // One assembled frame: the helmet and the body may come from different rows
+  private frameCanvas = document.createElement('canvas')
   spriteIsLoaded = false
 
   constructor(game: Game) {
@@ -49,6 +65,8 @@ class Player {
 
     this.hp = DIFFICULTY_HP[this.game.settings.difficulty]
     this.suitSprite = this.sprite
+    this.frameCanvas.width = this.frameSize
+    this.frameCanvas.height = this.frameSize
 
     this.sprite.onload = () => {
       this.suitSprite = recolorSuit(this.sprite, this.game.settings.suitColor)
@@ -64,10 +82,12 @@ class Player {
         this.deadless--
       }
 
+      const splitFrame = this.getSplitFrame()
+
       ctx.drawImage(
-        this.suitSprite,
-        this.frame,
-        this.frameLine,
+        splitFrame ?? this.suitSprite,
+        splitFrame ? 0 : this.frame,
+        splitFrame ? 0 : this.frameLine,
         this.frameSize,
         this.frameSize,
         Math.floor(this.x + this.game.Camera.x),
@@ -88,42 +108,24 @@ class Player {
       this.x += this.vx
       this.y += this.vy
 
-      // The astronaut faces where he shoots, or where he goes when not shooting
+      const isMoving = this.vx !== 0 || this.vy !== 0
       const isAiming = this.aimX !== 0 || this.aimY !== 0
-      const facingX = isAiming ? this.aimX : this.vx
-      const facingY = isAiming ? this.aimY : this.vy
 
-      if (this.vx === 0 && this.vy === 0) {
-        this.frame = 0
+      // The helmet looks where he shoots, the body goes where he runs
+      if (isAiming) {
+        this.helmetLine = getFrameRow(this.aimX, this.aimY) * this.frameSize
       }
-      if (facingX !== 0 || facingY !== 0) {
-        let angle = Math.atan2(-facingY, facingX) * (180 / Math.PI)
-        if (angle < 0) angle += 360
-
-        let frameLineIndex = 0
-
-        if (angle >= 247.5 && angle < 292.5) {
-          frameLineIndex = 0
-        } else if (angle >= 202.5 && angle < 247.5) {
-          frameLineIndex = 1
-        } else if (angle >= 157.5 && angle < 202.5) {
-          frameLineIndex = 2
-        } else if (angle >= 112.5 && angle < 157.5) {
-          frameLineIndex = 3
-        } else if (angle >= 67.5 && angle < 112.5) {
-          frameLineIndex = 4
-        } else if (angle >= 22.5 && angle < 67.5) {
-          frameLineIndex = 5
-        } else if (
-          (angle >= 0 && angle < 22.5) ||
-          (angle >= 337.5 && angle <= 360)
-        ) {
-          frameLineIndex = 6
-        } else if (angle >= 292.5 && angle < 337.5) {
-          frameLineIndex = 7
+      if (isMoving) {
+        this.frameLine = getFrameRow(this.vx, this.vy) * this.frameSize
+      } else {
+        this.frame = 0
+        // Standing still, he turns to the target with the whole body
+        if (isAiming) {
+          this.frameLine = this.helmetLine
         }
-
-        this.frameLine = frameLineIndex * this.frameSize
+      }
+      if (!isAiming) {
+        this.helmetLine = this.frameLine
       }
 
       const magnitude = Math.sqrt(this.vx * this.vx + this.vy * this.vy)
@@ -170,6 +172,48 @@ class Player {
         this.game.pause = true
       }
     }
+  }
+
+  // The current frame with the helmet turned apart from the body, if it is
+  private getSplitFrame() {
+    const ctx = this.frameCanvas.getContext('2d')
+    if (!ctx || this.helmetLine === this.frameLine) {
+      return null
+    }
+
+    const size = this.frameSize
+    const lift = (this.frame / size) % 2
+    const neck = HELMET_TOP + HELMET_HEIGHT - lift
+    const shift = Math.round(
+      HELMET_CENTERS[this.frameLine / size] -
+        HELMET_CENTERS[this.helmetLine / size]
+    )
+
+    ctx.clearRect(0, 0, size, size)
+    ctx.drawImage(
+      this.suitSprite,
+      this.frame,
+      this.frameLine + neck,
+      size,
+      size - neck,
+      0,
+      neck,
+      size,
+      size - neck
+    )
+    ctx.drawImage(
+      this.suitSprite,
+      0,
+      this.helmetLine + HELMET_TOP,
+      size,
+      HELMET_HEIGHT,
+      shift,
+      HELMET_TOP - lift,
+      size,
+      HELMET_HEIGHT
+    )
+
+    return this.frameCanvas
   }
 
   upgrade(id: number) {
