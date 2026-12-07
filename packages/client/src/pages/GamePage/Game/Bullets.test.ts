@@ -13,7 +13,7 @@ describe('Bullets class', () => {
       CanvasWidth: 800,
       CanvasHeight: 600,
       GameTick: 0,
-      settings: DEFAULT_SETTINGS,
+      settings: { ...DEFAULT_SETTINGS, twinStick: false },
       Player: {
         x: 50,
         y: 50,

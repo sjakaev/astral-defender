@@ -38,7 +38,7 @@ export const DEFAULT_SETTINGS: Settings = {
   difficulty: 'medium',
   doubleSpeed: false,
   music: false,
-  twinStick: false,
+  twinStick: true,
 }
 
 const STORAGE_KEY = 'astral-defender-settings'

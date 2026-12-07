@@ -118,10 +118,21 @@ body:has(.section) {
 // Touch screens have the joystick instead of the keyboard
 $touch-screen: '(max-width: 767px), (pointer: coarse)';
 
-.image {
+.keyboardControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4rem;
+  font-size: 1.6rem;
+
   @media #{$touch-screen} {
     display: none;
   }
+}
+
+.joysticks {
+  display: flex;
+  gap: 3rem;
 }
 
 .touchControls {
@@ -145,18 +156,24 @@ $touch-screen: '(max-width: 767px), (pointer: coarse)';
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 12rem;
-  height: 12rem;
+  width: 9rem;
+  height: 9rem;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.15);
 
   span {
-    width: 6rem;
-    height: 6rem;
+    width: 5rem;
+    height: 5rem;
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.8);
     animation: joystick 2.4s ease-in-out infinite;
   }
+}
+
+.aim span {
+  background-color: rgba(255, 120, 120, 0.85);
+  // Runs one way, shoots the other
+  animation-direction: reverse;
 }
 
 @keyframes joystick {

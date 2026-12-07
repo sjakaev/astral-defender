@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'react'
 import clsx from 'clsx'
 import { Helmet } from 'react-helmet'
 import { Typography } from '@mui/material'
 import PreviousPageBtn from '../../components/PreviousPageBtn'
 import styles from './styles.module.scss'
 import withBase from '../../helpers/withBase'
+import { DEFAULT_SETTINGS, loadSettings } from '../../helpers/settings'
 
 const breakpointSizes = {
   fontSize: {
@@ -17,6 +19,13 @@ const breakpointSizes = {
 }
 
 const Guide = () => {
+  const [twinStick, setTwinStick] = useState(DEFAULT_SETTINGS.twinStick)
+
+  // Read after mount to keep the first render equal to SSR
+  useEffect(() => {
+    setTwinStick(loadSettings().twinStick)
+  }, [])
+
   return (
     <section className={styles.section}>
       <Helmet>
@@ -32,16 +41,34 @@ const Guide = () => {
             Level progress
           </Typography>
         </div>
-        <img
-          className={styles.image}
-          src={withBase('/images/guide.png')}
-          alt="Move with WASD or the arrow keys"
-        />
+        <div className={styles.keyboardControls}>
+          <img
+            className={styles.image}
+            src={withBase('/images/guide.png')}
+            alt=""
+          />
+          <p>
+            {twinStick
+              ? 'WASD to move, arrows to shoot'
+              : 'WASD or arrows to move. You shoot where you move'}
+          </p>
+        </div>
         <div className={styles.touchControls}>
-          <div className={styles.joystick}>
-            <span />
+          <div className={styles.joysticks}>
+            <div className={styles.joystick}>
+              <span />
+            </div>
+            {twinStick && (
+              <div className={clsx(styles.joystick, styles.aim)}>
+                <span />
+              </div>
+            )}
           </div>
-          <p>Drag the joystick to move. You shoot where you move.</p>
+          <p>
+            {twinStick
+              ? 'Left thumb moves, right thumb shoots'
+              : 'Drag the joystick to move. You shoot where you move'}
+          </p>
         </div>
         <ul className={styles.monsterList}>
           <li className={styles.monsterListItem}>

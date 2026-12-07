@@ -84,7 +84,11 @@ const JoystickComponent = ({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}>
       <div
-        className={clsx(styles.base, origin && styles.active)}
+        className={clsx(
+          styles.base,
+          variant === 'aim' && styles.paired,
+          origin && styles.active
+        )}
         style={origin ? { left: origin.x, top: origin.y } : undefined}>
         <div
           className={clsx(styles.stick, styles[variant])}

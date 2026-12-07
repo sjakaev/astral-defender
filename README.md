@@ -24,8 +24,9 @@ Play the game here: <a href="https://sjakaev.github.io/astral-defender/" target=
    - The game begins with a main menu where players can start the game, access the guide, or adjust settings.
 
 2. **Controls**:
-   - **Desktop**: Use `W`, `A`, `S`, `D` keys for movement. The player character automatically shoots in the direction of movement.
-   - **Mobile**: An on-screen joystick is available for seamless control.
+   - **Desktop**: Use `W`, `A`, `S`, `D` keys to move and the arrow keys to shoot.
+   - **Mobile**: The left half of the screen is a joystick for moving, the right half is a joystick for shooting.
+   - **Classic mode**: Turn off Twin-stick in settings to shoot automatically in the direction of movement.
 
 3. **Movement**:
    - **Directional**: Move up (`W`), down (`S`), left (`A`), right (`D`).

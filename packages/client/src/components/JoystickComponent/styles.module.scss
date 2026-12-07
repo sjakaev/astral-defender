@@ -37,9 +37,14 @@ $stick-size: 100px;
   pointer-events: none;
   transition: opacity 0.2s;
 
+  // Two joysticks: on narrow screens each rests in the middle of its own half
+  &.paired {
+    right: min(max(72px, 12vmin), calc(50% - #{$base-size} / 2));
+  }
+
   .left & {
     right: auto;
-    left: max(72px, 12vmin);
+    left: min(max(72px, 12vmin), calc(50% - #{$base-size} / 2));
   }
 
   // Centered under the finger while it is down
